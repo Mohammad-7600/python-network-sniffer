@@ -84,5 +84,9 @@ def print_summary():
 
 if __name__ == "__main__":
     print("Starting Network Sniffer... (Capturing 15 packets)\n")
-    sniff(prn=process_packet, count=15, store=False)
-    print_summary()
+    try:
+        sniff(prn=process_packet, count=15, store=False)
+        print_summary()
+    except PermissionError:
+        print("[!] Permission Denied: Please run this script with 'sudo' (Linux/macOS) or as Administrator (Windows).")
+
